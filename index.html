@@ -273,6 +273,8 @@
     ws.onerror = () => ws.close();
   }
   connect();
+  // keep the free Render instance awake while the host screen is open
+  setInterval(() => fetch('/healthz').catch(() => {}), 4 * 60 * 1000);
 
   // ---- controls ----
   async function post(url, body) {
